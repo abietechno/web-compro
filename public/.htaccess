@@ -1,0 +1,19 @@
+# Blokir akses langsung ke file .env
+<FilesMatch "^\.env$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# React SPA routing — semua request ke index.html kecuali file/folder yang ada
+Options -MultiViews
+RewriteEngine On
+
+# Jangan redirect jika file/folder ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Jangan redirect request ke backend/
+RewriteCond %{REQUEST_URI} !^/backend/
+
+# Semua lainnya ke index.html
+RewriteRule ^ index.html [L]

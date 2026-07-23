@@ -1,0 +1,8 @@
+# Lindungi folder backend dari akses langsung ke file config
+Options -Indexes
+
+# Blokir akses ke folder config dan database
+<FilesMatch "^(database\.php|auth\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

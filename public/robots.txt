@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /backend/admin/
+Disallow: /backend/config/
+Disallow: /backend/database/
+
+Sitemap: https://bintanglimasolutions.com/sitemap.xml
